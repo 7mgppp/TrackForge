@@ -2,7 +2,7 @@
 
 A full-stack MERN (MongoDB, Express, React, Node.js) project and issue tracking application featuring a light SaaS interface inspired by modern engineering trackers, role- and membership-scoped REST APIs, Kanban workflow management, issue comments, and dashboard analytics.
 
-> **Verification Status Notice:** Automated backend integration tests (`14/14` passing against an in-memory MongoDB 8.3 instance), frontend adapter unit tests (`4/4` passing), and the Vite production build all pass cleanly. Live MongoDB Atlas connectivity has been verified: the backend starts cleanly on port `5001` and `GET http://localhost:5001/api/health` returned `HTTP 200` with `"database": "connected"`. Full live end-to-end UI workflow testing (registration, login, project creation, issues, Kanban, comments), screenshots, and a CodeZero frontend review remain **pending**. This repository has not been deployed to production.
+> **Verification Status Notice:** Automated backend integration tests (`14/14` passing against an in-memory MongoDB 8.3 instance), frontend adapter unit tests (`4/4` passing), and the Vite production build all pass cleanly. Live MongoDB Atlas connectivity has been verified: the backend starts cleanly on port `5001` and `GET http://localhost:5001/api/health` returned `HTTP 200` with `"database": "connected"`. Login and Dashboard screenshots have been captured; full live end-to-end UI workflow testing (project creation, issues, Kanban, comments), remaining screenshots, and a CodeZero frontend review remain **pending**. This repository has not been deployed to production.
 
 ---
 
@@ -345,15 +345,18 @@ npm run build
 
 ## 13. Screenshots
 
-> *Placeholders — pending live UI walkthrough and screenshot capture.*
+### Login Screen (`/login`)
 
-| View | Screenshot |
-| --- | --- |
-| **Login & Registration** | `<!-- TODO: Add screenshot of /login and /register -->` |
-| **Dashboard** | `<!-- TODO: Add screenshot of / dashboard with KPIs and activity feed -->` |
-| **Projects (Grid / Table & Details)** | `<!-- TODO: Add screenshot of /projects and /projects/:projectId -->` |
-| **Issues Table & Filters** | `<!-- TODO: Add screenshot of /issues -->` |
-| **Kanban Board & Issue Drawer (with Comments)** | `<!-- TODO: Add screenshot of /board with IssueDetailDrawer open -->` |
+![TrackForge Login Screen](./LOGIN.png)
+
+### Dashboard — After Login (`/`)
+
+![TrackForge Dashboard](./MAIN%20PAGE.png)
+
+### Additional Views (Pending)
+- **Projects (Grid / Table & Details):** `<!-- TODO: Add screenshot of /projects and /projects/:projectId -->`
+- **Issues Table & Filters:** `<!-- TODO: Add screenshot of /issues -->`
+- **Kanban Board & Issue Drawer (with Comments):** `<!-- TODO: Add screenshot of /board with IssueDetailDrawer open -->`
 
 ---
 
