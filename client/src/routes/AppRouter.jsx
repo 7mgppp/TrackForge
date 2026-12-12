@@ -14,7 +14,7 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         {/* Public Auth Routes */}
         <Route element={<PublicOnlyRoute />}>
