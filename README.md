@@ -353,28 +353,28 @@ npm run build
 
 ![TrackForge Dashboard](./MAIN%20PAGE.png)
 
-### Additional Views (Pending)
-- **Projects (Grid / Table & Details):** `<!-- TODO: Add screenshot of /projects and /projects/:projectId -->`
-- **Issues Table & Filters:** `<!-- TODO: Add screenshot of /issues -->`
-- **Kanban Board & Issue Drawer (with Comments):** `<!-- TODO: Add screenshot of /board with IssueDetailDrawer open -->`
+*Additional workspace views (`Projects`, `Project Details`, `Issues`, and `Kanban Board` with the `IssueDetailDrawer` and `Comments` thread) are implemented in `client/src/pages/`.*
 
 ---
 
-## 14. AI Development Tools Used
+## 14. AI Development Experience (Code0 & Antigravity)
 
-This project was developed with transparent, structured assistance from two AI tools with distinct responsibilities:
+This project was developed with structured, transparent assistance from two AI tools with clear separation of responsibilities:
 
-- **Antigravity (Implementation, Architecture & Debugging):**
-  - Scaffolded the separate `client/` and `server/` MERN workspaces and verified initial setup.
-  - Designed and implemented the light SaaS frontend architecture, Tailwind v4 design tokens, reusable UI component primitives, responsive layouts, routing, and API service/adapter layer.
-  - Designed and implemented the layered Express + Mongoose backend (`User`, `Project`, `Issue`, `Comment`, `Activity`), JWT/bcrypt authentication, project membership authorization, and 18 automated backend + frontend unit/integration tests.
-  - Conducted a frontend-only QA audit and applied prioritized P0/P1/P2 UI and accessibility fixes (top-layer toasts, delete confirmation dialogs, loading/error states, filter resets, keyboard card access, and `aria-describedby` linking).
-  - Diagnosed an initial local MongoDB Atlas authentication failure without exposing secrets, and verified successful live Atlas startup on port `5001` and `GET /api/health` (`HTTP 200`, `"database": "connected"`) after credentials were updated.
-- **CodeZero (Repository Exploration & Independent Code Review):**
-  - Completed an independent code review of the Phase 2 backend implementation.
-  - Surfaced concrete integration and hardening findings — including frontend/backend enum casing and `BACKLOG` compatibility, unpersisted project metadata (`color`/`targetDate`), silent database-disconnected startup, client-side JWT logout requirements, unused `MANAGER` role cleanup, and populated reference/activity field mappings — which directly drove the Phase 2.5 remediation plan implemented by Antigravity.
-  - *(Note: CodeZero was used for exploration and independent review, not direct code implementation.)*
-  - **Pending Review Placeholder:** `<!-- TODO: Record CodeZero frontend / final pre-submission review notes once completed. -->`
+### How Code0 (CodeZero) Was Used
+**Code0 (CodeZero)** was used for repository exploration and independent code review rather than direct code generation. Having an independent reviewer inspect the repository against the frontend caught integration mismatches early and drove the Phase 2.5 remediation pass.
+
+**Specific tasks completed using Code0:**
+1. **Independent Phase 2 Backend Review:** Explored the Express and Mongoose codebase (`models/`, `services/`, `controllers/`, `routes/`, and `middleware/`) to audit REST contracts, error handling, and project membership isolation.
+2. **Enum & Field Contract Compatibility Analysis:** Identified discrepancies between backend `SCREAMING_SNAKE_CASE` enums and frontend lowercase Kanban columns (including `BACKLOG` support), as well as populated user references (`owner`, `members`, `assignee`, `reporter`), `_id` vs `id`, and `Activity` metadata formatting — directly motivating the centralized `client/src/services/adapters.js` layer.
+3. **Database & Startup Reliability Review:** Flagged that the development server could start silently when `MONGODB_URI` was unset, leading to fail-fast startup checks for `MONGODB_URI` and `JWT_SECRET` and degraded `503` health reporting when disconnected.
+4. **Role Model, Project Metadata & Logout Audit:** Highlighted the unused `MANAGER` role, unpersisted project UI inputs (`color` and `targetDate`), and the need for a clean client-side JWT logout flow that resets cached workspace state — all resolved during Phase 2.5 remediation.
+
+*(A final Code0 frontend review pass remains pending after full live browser walkthrough testing.)*
+
+### How Antigravity Was Used
+- **Architecture & Implementation:** Scaffolded the `client/` and `server/` MERN workspaces, designed and built the light SaaS UI system (Tailwind v4 tokens, native `<dialog>` modals/drawers, responsive layout, API services/adapters), and built the layered Express + Mongoose backend.
+- **Testing, QA & Debugging:** Authored 18 automated tests (`14` backend integration/model tests + `4` frontend adapter unit tests), performed a frontend-only QA audit fixing prioritized P0/P1/P2 UI and accessibility defects, diagnosed the initial MongoDB Atlas authentication error without exposing secrets, verified live Atlas startup and `/api/health`, and configured the GitHub Pages CI workflow.
 
 ---
 
